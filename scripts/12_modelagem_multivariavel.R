@@ -63,12 +63,12 @@ cat("\nGWR: banda =", bw, "vizinhos; R2 GWR =", round(gw$GW.diagnostic$gw.R2, 3)
 print(summary(gwr_res$efeito_pct)); print(table(gwr_res$sig))
 write.csv(gwr_res, "resultados/gwr_coeficientes.csv", row.names = FALSE)
 gm <- g |> left_join(gwr_res, by = "mun6")
-uf_lim <- g |> group_by(uf) |> summarise(.groups = "drop")
+uf_lim <- le_ufs()
 p <- ggplot(gm) + geom_sf(aes(fill = efeito_pct), colour = NA) +
   geom_sf(data = gm |> filter(sig != "Não significativo"), fill = NA, colour = "grey15", linewidth = .08) +
   geom_sf(data = uf_lim, fill = NA, colour = "grey10", linewidth = .4) +
   scale_fill_gradient2(low = "#2166ac", mid = "white", high = "#b2182b", midpoint = 0, name = "% por +0,1 no IVS") +
-  labs(caption = "GWR (bisquare adaptativo). Contorno: coeficiente local com |t| ≥ 1,96.") + theme_void(base_size = 10) +
+  labs(caption = "GWR (bisquare adaptativo). Contorno: coeficiente local com |t| ≥ 1,96.") + recorte() + theme_void(base_size = 10) +
   theme(legend.position = "bottom")
 ggsave("resultados/figuras/fig_gwr_ivs.png", p, width = 7, height = 6.5, dpi = 300, bg = "white")
 

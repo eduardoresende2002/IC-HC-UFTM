@@ -41,9 +41,9 @@ write.csv(st_drop_geometry(g) |> select(mun6, nome, O, E, smr, smr_eb, ivs, lisa
           "resultados/espacial_municipios.csv", row.names = FALSE)
 
 # Mapas
-uf_lim <- g |> group_by(uf) |> summarise(.groups = "drop")
+uf_lim <- le_ufs()
 cores_lisa <- c("Alto-Alto" = "#b2182b", "Baixo-Baixo" = "#2166ac", "Alto-Baixo" = "#f4a582", "Baixo-Alto" = "#92c5de", "Não significativo" = "grey92")
-base_map <- function(p) p + geom_sf(data = uf_lim, fill = NA, colour = "grey20", linewidth = .35) + theme_void(base_size = 10) +
+base_map <- function(p) p + geom_sf(data = uf_lim, fill = NA, colour = "grey20", linewidth = .35) + recorte() + theme_void(base_size = 10) +
   theme(legend.position = "bottom", legend.title = element_blank())
 m1 <- base_map(ggplot(g) + geom_sf(aes(fill = smr_eb), colour = NA) +
   scale_fill_distiller(palette = "YlOrRd", direction = 1, name = NULL) + ggtitle("A. Razão O/E de ICSAP suavizada (BE local)"))

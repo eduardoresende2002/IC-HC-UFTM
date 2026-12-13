@@ -45,3 +45,14 @@ vizinhanca <- function(g) {
   }
   nb
 }
+
+# Limites estaduais (geobr) e recorte do mapa sem as ilhas oceânicas (Trindade e Martim Vaz, ES)
+le_ufs <- function() {
+  arq <- "dados/intermed/ufs_sudeste_2020.gpkg"
+  if (!file.exists(arq)) {
+    u <- geobr::read_state(code_state = "all", year = 2020, showProgress = FALSE)
+    st_write(u[u$code_state %in% c(31, 32, 33, 35), ], arq, quiet = TRUE)
+  }
+  st_read(arq, quiet = TRUE)
+}
+recorte <- function() ggplot2::coord_sf(xlim = c(-53.2, -39.6), ylim = c(-25.4, -14.2), expand = FALSE)

@@ -56,14 +56,14 @@ write.csv(tt, "resultados/inla_efeito_temporal.csv", row.names = FALSE); print(t
 sp <- m$summary.random$area[seq_len(nrow(g)), ]
 g$rr_espacial <- exp(sp$`0.5quant`)
 g$prob_excesso <- sapply(m$marginals.random$area[seq_len(nrow(g))], function(mg) 1 - inla.pmarginal(0, mg))
-uf_lim <- g |> group_by(uf) |> summarise(.groups = "drop")
+uf_lim <- le_ufs()
 p1 <- ggplot(g) + geom_sf(aes(fill = rr_espacial), colour = NA) + geom_sf(data = uf_lim, fill = NA, colour = "grey10", linewidth = .4) +
   scale_fill_gradient2(low = "#2166ac", mid = "white", high = "#b2182b", midpoint = 1, trans = "log", name = "RR espacial",
-                       breaks = c(.5, .75, 1, 1.5, 2)) + theme_void(base_size = 10) + theme(legend.position = "bottom") +
+                       breaks = c(.5, 1, 2), labels = c("0,5", "1", "2")) + recorte() + theme_void(base_size = 10) + theme(legend.position = "bottom") +
   ggtitle("A. Risco relativo espacial residual (M2)")
 p2 <- ggplot(g) + geom_sf(aes(fill = prob_excesso), colour = NA) + geom_sf(data = uf_lim, fill = NA, colour = "grey10", linewidth = .4) +
   scale_fill_distiller(palette = "RdYlBu", direction = -1, limits = c(0, 1), name = "P(RR > 1)") +
-  theme_void(base_size = 10) + theme(legend.position = "bottom") + ggtitle("B. Probabilidade posterior de excesso")
+  recorte() + theme_void(base_size = 10) + theme(legend.position = "bottom") + ggtitle("B. Probabilidade posterior de excesso")
 p3 <- ggplot(tt, aes(ano, RR)) + geom_hline(yintercept = 1, linetype = 2) + geom_ribbon(aes(ymin = li, ymax = ls), alpha = .2) +
   geom_line() + geom_point() + scale_x_continuous(breaks = 2015:2025) + labs(x = NULL, y = "RR temporal (RW1)") +
   theme_minimal(base_size = 10) + ggtitle("C. Efeito temporal comum")

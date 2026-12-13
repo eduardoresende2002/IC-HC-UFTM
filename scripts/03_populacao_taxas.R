@@ -44,9 +44,10 @@ painel <- estr |>
   left_join(padrao, by = c("sexo", "faixa")) |>
   left_join(taxa_ref, by = c("sexo", "faixa")) |>
   group_by(mun6, ano) |>
-  summarise(icsap = sum(obs), pop = sum(pop), esperado = sum(r * pop),
-            taxa_bruta = 1e4 * icsap / pop,
-            taxa_padr = 1e4 * sum(w * ifelse(pop > 0, obs / pop, 0)), .groups = "drop") |>
+  # Atenção: esperado e taxa_padr usam a população por estrato, então vêm ANTES de resumir pop
+  summarise(icsap = sum(obs), esperado = sum(r * pop),
+            taxa_padr = 1e4 * sum(w * ifelse(pop > 0, obs / pop, 0)),
+            pop = sum(pop), taxa_bruta = 1e4 * icsap / pop, .groups = "drop") |>
   left_join(tot, by = c("mun6", "ano")) |>
   mutate(uf = substr(mun6, 1, 2))
 write.csv(painel, "dados/final/painel_icsap_mun_ano.csv", row.names = FALSE)
