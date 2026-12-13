@@ -1,0 +1,13 @@
+"comparacao","pearson","spearman"
+"IVS 2010 oficial × proxy 2010 (12 indicadores)",0.938,0.911
+"Infraestrutura 2010 oficial × proxy 2010",0.834,0.915
+"Capital Humano 2010 oficial × proxy 2010",0.928,0.914
+"Renda e Trabalho 2010 oficial × proxy 2010",0.983,0.986
+"IVS 2010 oficial × proxy 2022",0.802,0.748
+"Proxy 2010 × proxy 2022",0.897,0.867
+"Infraestrutura proxy 2010 × 2022",0.62,0.475
+"Capital Humano proxy 2010 × 2022",0.701,0.654
+"Renda e Trabalho proxy 2010 × 2022",0.832,0.815
+"% pobres (≤1/2 SM) 2010 × 2022",0.893,0.873
+"Analfabetismo 15+ 2010 × 2022",0.97,0.956
+"Mortalidade infantil 2010 × 2021-23",0.125,0.124

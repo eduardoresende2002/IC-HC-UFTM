@@ -1,0 +1,17 @@
+# Dados brutos e intermediários (baixados dos sistemas públicos; recriados pelos scripts)
+dados/brutos/
+dados/intermed/
+*.dbc
+*.dbf
+*.zip
+*.xlsx
+*.parquet
+
+# R / RStudio
+.Rhistory
+.RData
+.Rproj.user/
+.Rprofile
+
+# Logs e testes locais
+logs/
