@@ -38,9 +38,9 @@ São 19 modelos binomiais negativos com o mesmo ajuste. O RR é por +0,1 no IVS,
 | Associação | Grupos (RR) |
 |---|---|
 | Positiva, forte | deficiências nutricionais 1,44; asma 1,39; gastroenterites 1,17; insuficiência cardíaca 1,13; diabetes 1,13 |
-| Positiva, moderada | úlcera 1,08; pele e subcutâneo 1,07; epilepsias 1,07; hipertensão 1,07; cerebrovasculares 1,07; imunopreveníveis 1,06 |
+| Positiva, moderada | inflamação pélvica feminina 1,08; pele e subcutâneo 1,07; epilepsias 1,07; hipertensão 1,07; cerebrovasculares 1,07; imunopreveníveis 1,06 |
 | Negativa | angina 0,83; ouvido, nariz e garganta 0,89 |
-| Sem associação | infecção urinária, doenças pulmonares, pneumonias bacterianas, pré-natal e parto, inflamação pélvica, anemia |
+| Sem associação | infecção urinária, úlcera, doenças pulmonares, pneumonias bacterianas, pré-natal e parto, anemia |
 
 A angina tem associação inversa. Uma explicação plausível é que a internação por angina depende de acesso a cardiologia e hemodinâmica, que se concentra nos municípios menos vulneráveis.
 
